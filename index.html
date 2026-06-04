@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A. Lakshmi Deepak | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --text-main: #1a1a2e;
+            --text-muted: #555566;
+            --primary: #4facfe;
+            --secondary: #00f2fe;
+            --border: #e6e6f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 2rem 4rem;
+        }
+
+        h1,
+        h2,
+        h3 {
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h2 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100vh;
+            padding-top: 4rem;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-contact {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .hero-contact i {
+            color: var(--primary);
+            margin-right: 0.3rem;
+        }
+
+        .hero p.desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.6);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* About & Timeline Layout */
+        .about-text {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+            border: 4px solid #fff;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-content {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Experience Rows */
+        .exp-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .exp-row {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border-left: 5px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .exp-row:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-header h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .exp-role {
+            background: rgba(79, 172, 254, 0.1);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Generic Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Projects Flip Cards */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 280px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .flip-card-front {
+            background-color: var(--surface-color);
+            color: var(--text-main);
+            text-align: left;
+            align-items: flex-start;
+        }
+
+        .flip-card-front h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--text-main), #333);
+            color: white;
+            transform: rotateY(180deg);
+            align-items: center;
+        }
+
+        .flip-card-back a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .flip-card-back a:hover {
+            color: var(--secondary);
+        }
+
+        .flip-card-back i {
+            font-size: 4rem;
+        }
+
+        /* Certifications Flip Cards */
+        .cert-flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 280px;
+        }
+
+        .cert-flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .cert-flip-card:hover .cert-flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .cert-flip-card-front,
+        .cert-flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        .cert-flip-card-front {
+            background-color: var(--surface-color);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--secondary);
+            text-align: left;
+        }
+
+        .cert-flip-card-front .cert-date {
+            font-size: 0.85rem;
+            color: #888;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .cert-flip-card-front h3 {
+            margin: 0.5rem 0 1rem 0;
+            font-size: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .cert-flip-card-front p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .cert-flip-card-front .cert-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: var(--border);
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        .cert-flip-card-back {
+            background: #fff;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--border);
+            position: relative;
+        }
+
+        .cert-flip-card-back img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1rem;
+        }
+
+        /* Updated Expand Button to Trigger Modal */
+        .expand-btn {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .expand-btn:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* --- NEW: LIGHTBOX / MODAL CSS --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-body {
+            width: 85%;
+            height: 85%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .modal-body img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 45px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 2001;
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        /* Skills Flexbox */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-tag {
+            background: var(--surface-color);
+            color: var(--text-main);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            background: var(--surface-color);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface-color);
+            padding: 3rem 5%;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-socials {
+            margin: 1.5rem 0;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: var(--primary);
+        }
+
+        @media(max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home" class="logo">Lakshmi Deepak</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero container">
+        <img src="my.jpg" alt="Lakshmi Deepak" class="profile-img"
+            onerror="this.src='https://via.placeholder.com/180?text=Photo'">
+        <h1>Hi, I'm Lakshmi Deepak</h1>
+
+        <div class="hero-contact">
+            <span><i class="fas fa-map-marker-alt"></i> Hyderabad, India</span>
+            <span><i class="fas fa-envelope"></i> lakshmideepak2005@gmail.com</span>
+            <span><i class="fas fa-phone"></i> +91 89196 75908</span>
+        </div>
+
+        <p class="desc">I'm a Tech-driven problem solver and software engineering enthusiast passionate about
+            cybersecurity, building scalable full-stack applications, and leading technical events. I actively engage in
+            taking ownership, solving impactful problems, and contributing to business growth.</p>
+
+        <div class="btn-group">
+            <a href="#contact" class="btn btn-primary">Contact Me</a>
+            <a href="LakshmiDeepak.pdf" target="_blank" class="btn btn-outline">Resume</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About <span>Me</span></h2>
+        <p class="about-text">I am a Computer Science and Engineering student specializing in Cyber Security at
+            Geethanjali College of Engineering and Technology. I currently serve as the President of the IoT Club and
+            College Joint Secretary. I bring hands-on experience from my internships at Supraja Technologies and VAIDPR.
+            Outside of academics, I successfully coordinated large-scale events like the Geenovate Hackathon (1000+
+            participants) and Robotica.</p>
+    </section>
+
+    <section id="education" class="container">
+        <h2>Education <span>Timeline</span></h2>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span class="timeline-date">2023 - Present</span>
+                <div class="timeline-content">
+                    <h3>B.Tech in Computer Science Engineering (Cyber Security)</h3>
+                    <p>Geethanjali College of Engineering and Technology</p>
+                    <p style="color: var(--primary); font-weight: 600; margin-top: 0.5rem;">CGPA: 7.0</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">2021 - 2023</span>
+                <div class="timeline-content">
+                    <h3>Intermediate Education</h3>
+                    <p>Sri Chaitanya Junior College</p>
+                    <p style="color: var(--primary); font-weight: 600; margin-top: 0.5rem;">Percentage: 77%</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">2020 - 2021</span>
+                <div class="timeline-content">
+                    <h3>Secondary School Education (10th Grade)</h3>
+                    <p>[Your School Name Here]</p>
+                    <p style="color: var(--primary); font-weight: 600; margin-top: 0.5rem;">Percentage/CGPA: [Your
+                        Score]</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experience" class="container">
+        <h2>Professional <span>Experience</span></h2>
+        <div class="exp-container">
+
+            <div class="exp-row">
+                <div class="exp-header">
+                    <h3>Supraja Technologies</h3>
+                    <span class="exp-role">Cybersecurity Intern</span>
+                </div>
+                <p>Performed security testing, vulnerability assessments, and penetration testing using Burp Suite,
+                    Nmap, and Metasploit. Analyzed system vulnerabilities and improved application security.</p>
+            </div>
+
+            <div class="exp-row">
+                <div class="exp-header">
+                    <h3>VAIDPR</h3>
+                    <span class="exp-role">Web Developer</span>
+                </div>
+                <p>Developed a full-stack Employee Management System. Worked with cross-functional teams to build,
+                    optimize, and deploy applications for live usage.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <h2>My <span>Projects</span></h2>
+        <div class="grid">
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Employee Management System</h3>
+                        <p>Developed a complete system using Python Flask, MySQL, HTML, CSS, and JS featuring secure
+                            authentication and leave management. Deployed live on Render.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <a href="https://github.com/lakshmideepak1010" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Automated Medicine Monitoring</h3>
+                        <p>A real-time monitoring system for medical supplies using IoT sensors and Hedera blockchain
+                            integration for supply chain transparency. Built responsive UI with FlutterFlow.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <a href="https://github.com/lakshmideepak1010" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>Malware Detection System</h3>
+                        <p>Built a Python-based malware scanning tool using the VirusTotal API. Implemented secure
+                            login, SQLite history tracking, and automated PDF reporting.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <a href="https://github.com/lakshmideepak1010" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span>View on GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="certifications" class="container">
+        <h2>Certifications & <span>Achievements</span></h2>
+        <div class="grid">
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">December 2024</span>
+                        <h3>Smart India Hackathon</h3>
+                        <p>Participation in the Software Edition Grand Finale.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="SIH certificate.jpg" alt="Smart India Hackathon"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('SIH certificate.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">April 2025</span>
+                        <h3>InnoFusion 2025</h3>
+                        <p>Participated as Team Lead in the National Level Technical Hackathon (Software).</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="KLU.jpg" alt="InnoFusion 2025"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('KLU.jpg')" class="expand-btn"><i class="fas fa-expand"></i>
+                            View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">February 2025</span>
+                        <h3>Innovative Projects</h3>
+                        <p>Presented a working model, organized by IIC and Geenovate Foundation.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="WhatsApp Image 2025-05-05 at 10.41.33_9f9e7fbe.jpg" alt="Innovative Projects"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('WhatsApp Image 2025-05-05 at 10.41.33_9f9e7fbe.jpg')"
+                            class="expand-btn"><i class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">February 2025</span>
+                        <h3>Accenture Simulation</h3>
+                        <p>Completed the Data Analytics and Visualization Job Simulation on Forage.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="AccentureDA.jpg" alt="Accenture"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('AccentureDA.jpg')" class="expand-btn"><i class="fas fa-expand"></i>
+                            View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">March 2025</span>
+                        <h3>AI for Entrepreneurship</h3>
+                        <p>Completed the micro-learning module by Intel and NITI Aayog.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="AI anthro.jpg" alt="Intel AI"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('AI anthro.jpg')" class="expand-btn"><i class="fas fa-expand"></i>
+                            View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">April 2025</span>
+                        <h3>SparkCamp Hackathon</h3>
+                        <p>Active involvement in the event held as part of AI Days 2025 Conference.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="AI hackday final.jpg" alt="SparkCamp Hackathon"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('AI hackday final.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">January 2025</span>
+                        <h3>AI Hack Day 2025</h3>
+                        <p>Certificate of Participation in recognition of hard work and enthusiasm.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="AI Hackday.jpg" alt="AI Hack Day"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('AI Hackday.jpg')" class="expand-btn"><i class="fas fa-expand"></i>
+                            View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">April 2025</span>
+                        <h3>CMR poster presentation</h3>
+                        <p>Participated in the Poster / Idea Presentation at CMR Engineering College.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="CMR poster presentation.jpg" alt="Avazya-2K25"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('CMR poster presentation.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">November 2024</span>
+                        <h3>Cyber Congress 2024</h3>
+                        <p>Participated in the event organized by the Cyber Security Club of GCET.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="CyberCongress.jpg" alt="Cyber Congress"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('CyberCongress.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">November 2024</span>
+                        <h3>Hashgraph Developer</h3>
+                        <p>Successfully completed the developer course by The Hashgraph Association.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="Hashgraph.jpg" alt="Hashgraph"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('Hashgraph.jpg')" class="expand-btn"><i class="fas fa-expand"></i>
+                            View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">2025</span>
+                        <h3>Udyamotsav Volunteer</h3>
+                        <p>Exceptional contribution as a Volunteer for National Startup Day.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="Udyamotsav certificate.jpg" alt="Udyamotsav"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('Udyamotsav certificate.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">September 2025</span>
+                        <h3>Viksit Bharat Quiz</h3>
+                        <p>Successfully participated in the online quiz conducted on MYBharat.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="MyBharat_Quiz_Certificate.jpg" alt="Viksit Bharat Quiz"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('MyBharat_Quiz_Certificate.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">Weekly Challenge</span>
+                        <h3>Unstop Case Challenge</h3>
+                        <p>Participated in Challenge 4 of the Weekly Case Challenge by Unstop.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="Unstop Certificate.jpg" alt="Unstop Challenge"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('Unstop Certificate.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-flip-card">
+                <div class="cert-flip-card-inner">
+                    <div class="cert-flip-card-front">
+                        <i class="fas fa-award cert-icon"></i>
+                        <span class="cert-date">Feb - Jun 2025</span>
+                        <h3>VAID-PR Internship</h3>
+                        <p>Certificate of Completion for 3-month internship as a Web Developer.</p>
+                    </div>
+                    <div class="cert-flip-card-back">
+                        <img src="VAIDPR certificate.jpg" alt="VAID-PR Internship"
+                            onerror="this.src='https://via.placeholder.com/400x300?text=Certificate+Preview'">
+                        <button onclick="openModal('VAIDPR certificate.jpg')" class="expand-btn"><i
+                                class="fas fa-expand"></i> View</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="skills" class="container">
+        <h2>Technical <span>Skills</span></h2>
+        <div class="skills-container">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">HTML & CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">Cybersecurity</span>
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">IoT Integration</span>
+            <span class="skill-tag">Canva</span>
+            <span class="skill-tag">FlutterFlow</span>
+            <span class="skill-tag">GitHub</span>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Get in <span>Touch</span></h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; text-align: center; display: block;">Your gateway to
+                    creative development, innovative cybersecurity solutions, and digital excellence. Feel free to reach
+                    out directly via email or phone!</p>
+                <p><i class="fas fa-map-marker-alt"></i> Hyderabad, Telangana, India</p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:lakshmideepak2005@gmail.com"
+                        style="color: var(--text-muted); text-decoration: none;">lakshmideepak2005@gmail.com</a></p>
+                <p><i class="fas fa-phone"></i> <a href="tel:+918919675908"
+                        style="color: var(--text-muted); text-decoration: none;">+91 89196 75908</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>A. Lakshmi Deepak</h3>
+        <p>Your gateway to creative development, innovative solutions, and digital excellence.</p>
+        <div class="footer-socials">
+            <a href="https://github.com/lakshmideepak1010" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/deepak1010" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">&copy; 2026 Lakshmi Deepak Ananthoju. All rights reserved.</p>
+    </footer>
+
+    <div id="certModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-body">
+            <iframe id="modalIframe" src="" style="display:none;"></iframe>
+            <img id="modalImage" src="" alt="Certificate Fullscreen" style="display:none;">
+        </div>
+    </div>
+
+    <script>
+        function openModal(fileUrl) {
+            const modal = document.getElementById('certModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalIframe = document.getElementById('modalIframe');
+
+            modal.style.display = 'flex'; // Make the dark background appear
+
+            // Check if the file is a PDF or an Image
+            if (fileUrl.toLowerCase().endsWith('.pdf')) {
+                modalImg.style.display = 'none';
+                modalIframe.style.display = 'block';
+                modalIframe.src = fileUrl;
+            } else {
+                modalIframe.style.display = 'none';
+                modalImg.style.display = 'block';
+                modalImg.src = fileUrl;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('certModal').style.display = 'none';
+            document.getElementById('modalIframe').src = '';
+            document.getElementById('modalImage').src = '';
+        }
+
+        // Close the modal if the user clicks anywhere on the dark background
+        window.onclick = function (event) {
+            const modal = document.getElementById('certModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
