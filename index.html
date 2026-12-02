@@ -278,11 +278,27 @@
         }
 
         /* Generic Grid */
+        
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 2rem;
+            align-items: stretch;
         }
+        
+        .flip-card {
+            width: 100%;
+            height: 280px;
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
 
         /* Projects Flip Cards */
         .flip-card {
@@ -771,30 +787,30 @@
 
         </div>
         
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>ResearchHub AI</h3>
-                        <p>
-                            An AI-powered research paper management and
-                            analysis platform using React, TypeScript,
-                            FastAPI, SQLite, and Groq LLM. Supports
-                            academic paper search, PDF uploads,
-                            AI-powered summarization, literature review
-                            generation, research-gap analysis, paper
-                            comparison, and contextual document Q&A.
-                        </p>
-                    </div>
-                    <div class="flip-card-back">
-                        <a href="https://github.com/lakshmideepak1010/ResearchHub-AI"
-                           target="_blank">
-                            <i class="fab fa-github"></i>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
+        <div class="flip-card">
+            <div class="flip-card-inner">
+        
+                <div class="flip-card-front">
+                    <h3>ResearchHub AI</h3>
+                    <p>
+                        An AI-powered research platform that helps
+                        users search, manage, and analyze research
+                        papers with AI-assisted summarization and
+                        research insights.
+                    </p>
                 </div>
+        
+                <div class="flip-card-back">
+                    <a href="https://github.com/lakshmideepak1010/ResearchHub-AI"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        <span>View on GitHub</span>
+                    </a>
+                </div>
+        
             </div>
-
+        </div>
     </section>
 
     <section id="certifications" class="container">
